@@ -1,0 +1,90 @@
+def run_quiz():
+    questions = [
+        {
+            "question": "Which functional group is characterized by a carbon double-bonded to an oxygen and single-bonded to a hydroxyl group (-COOH)?",
+            "options": ["A) Aldehyde", "B) Ketone", "C) Carboxyl", "D) Ester"],
+            "answer": "C"
+        },
+        {
+            "question": "What is the primary structural protein found in hair, nails, and skin?",
+            "options": ["A) Collagen", "B) Keratin", "C) Myosin", "D) Actin"],
+            "answer": "B"
+        },
+        {
+            "question": "In DNA replication, which enzyme is responsible for 'unzipping' the double helix?",
+            "options": ["A) DNA Polymerase", "B) Ligase", "C) Helicase", "D) Primase"],
+            "answer": "C"
+        },
+        {
+            "question": "Which element is found in all organic molecules?",
+            "options": ["A) Nitrogen", "B) Oxygen", "C) Carbon", "D) Phosphorus"],
+            "answer": "C"
+        },
+        {
+            "question": "What is the result of the process of Translation?",
+            "options": ["A) mRNA", "B) DNA", "C) Protein", "D) Glucose"],
+            "answer": "C"
+        },
+         {
+            "question": "What type of IMF's stabilizes the secondary structure of proteins?",
+            "options": ["A) Hrdyogen Bond", "B) Van der Waals", "C) Ion-Dipole", "D) Dipole-Dipole"],
+            "answer": "A"
+        },
+        {
+            "question": "What molecule acts as the adapter during translation by carrying specific amino acids to ribosomes?",
+            "options": ["A) mRNA", "B) Helicase", "C) Ribosome", "D) tRNA"],
+            "answer": "D"
+        },
+        {
+            "question": "Which of the following is an example is ionic compound?",
+            "options": ["A) NAH", "B) HCL", "C) H20", "D) C02"],
+            "answer": "B"
+        },
+        {
+            "question": "Which of the following is the powerhouse of the cell?",
+            "options": ["A) Nucleus", "B) Lysosome", "C) Chloroplast", "D) Mitochondria"],
+            "answer": "D"
+        },{
+            "question": "If pressure increases what happens to volume",
+            "options": ["A) No Change", "B) Increase", "C) Decrease", "D) Explodes"],
+            "answer": "C"
+        },
+    
+    ]
+
+    score = 0
+    total = len(questions)
+
+    print("-------------------------")
+    print("THE BIO-CHEMISTRY QUIZ!!!")
+    print("-------------------------")
+
+    for i, q in enumerate(questions):
+        print(f"Question {i+1}: {q['question']}")
+        for option in q['options']:
+            print(option)
+        
+        while True:
+            guess = input("Your answer (A, B, C, or D): ").strip().upper()
+            if guess in ['A', 'B', 'C', 'D']:
+                break
+
+        if guess == q['answer']:
+            print("Correct!\n")
+            score += 1
+        else:
+            print(f"Incorrect. The right answer was {q['answer']}.\n")
+
+    print("FINAL SCORE")
+    print(f"You got {score} out of {total} correct.")
+    
+    performance = (score / total) * 100
+    if performance == 100:
+        print("Nice shot superstar!")
+    elif performance >= 70:
+        print("Nice try Good Job!")
+    else:
+        print("Better Luck next time!!")
+
+if __name__ == "__main__":
+    run_quiz()
