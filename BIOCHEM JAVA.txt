@@ -1,0 +1,113 @@
+import java.util.List;
+import java.util.Scanner;
+
+public class BioChemistryQuiz {
+    
+    record Question(String prompt, List<String> options, String answer) {}
+    public static void runQuiz() {
+        List<Question> questions = List.of(
+            new Question(
+                "Which functional group is characterized by a carbon double-bonded to an oxygen and single-bonded to a hydroxyl group (-COOH)?",
+                List.of("A) Aldehyde", "B) Ketone", "C) Carboxyl", "D) Ester"),
+                "C"
+            ),
+            new Question(
+                "What is the primary structural protein found in hair, nails, and skin?",
+                List.of("A) Collagen", "B) Keratin", "C) Myosin", "D) Actin"),
+                "B"
+            ),
+            new Question(
+                "In DNA replication, which enzyme is responsible for 'unzipping' the double helix?",
+                List.of("A) DNA Polymerase", "B) Ligase", "C) Helicase", "D) Primase"),
+                "C"
+            ),
+            new Question(
+                "Which element is found in all organic molecules?",
+                List.of("A) Nitrogen", "B) Oxygen", "C) Carbon", "D) Phosphorus"),
+                "C"
+            ),
+            new Question(
+                "What is the result of the process of Translation?",
+                List.of("A) mRNA", "B) DNA", "C) Protein", "D) Glucose"),
+                "C"
+            ),
+            new Question(
+                "What type of IMF's stabilizes the secondary structure of proteins?",
+                List.of("A) Hrdyogen Bond", "B) Van der Waals", "C) Ion-Dipole", "D) Dipole-Dipole"),
+                "A"
+            ),
+            new Question(
+                "What molecule acts as the adapter during translation by carrying specific amino acids to ribosomes?",
+                List.of("A) mRNA", "B) Helicase", "C) Ribosome", "D) tRNA"),
+                "D"
+            ),
+            new Question(
+                "Which of the following is an example is ionic compound?",
+                List.of("A) NAH", "B) HCL", "C) H20", "D) C02"),
+                "B"
+            ),
+            new Question(
+                "Which of the following is the powerhouse of the cell?",
+                List.of("A) Nucleus", "B) Lysosome", "C) Chloroplast", "D) Mitochondria"),
+                "D"
+            ),
+            new Question(
+                "If pressure increases what happens to volume",
+                List.of("A) No Change", "B) Increase", "C) Decrease", "D) Explodes"),
+                "C"
+            )
+        );
+
+        int score = 0;
+        int total = questions.size();
+
+        System.out.println("-------------------------");
+        System.out.println("THE BIO-CHEMISTRY QUIZ!!!");
+        System.out.println("-------------------------");
+
+        try (Scanner scanner = new Scanner(System.in)) {
+            for (int i = 0; i < total; i++) {
+                Question q = questions.get(i);
+                System.out.println("Question " + (i + 1) + ": " + q.prompt());
+                for (String option : q.options()) {
+                    System.out.println(option);
+                }
+
+                String guess;
+                while (true) {
+                    System.out.print("Your answer (A, B, C, or D): ");
+                    if (!scanner.hasNextLine()) {
+                        return;
+                    }
+                    guess = scanner.nextLine().trim().toUpperCase();
+                    if (guess.equals("A") || guess.equals("B") || guess.equals("C") || guess.equals("D")) {
+                        break;
+                    }
+                }
+
+                if (guess.equals(q.answer())) {
+                    System.out.println("Correct!\n");
+                    score++;
+                } else {
+                    System.out.println("Incorrect. The right answer was " + q.answer() + ".\n");
+                }
+            }
+        }
+
+        System.out.println("FINAL SCORE");
+        System.out.println("You got " + score + " out of " + total + " correct.");
+
+        double performance = ((double) score / total) * 100.0;
+        if (performance == 100.0) {
+            System.out.println("Nice shot superstar!");
+        } else if (performance >= 70.0) {
+            System.out.println("Nice try Good Job!");
+        } else {
+            System.out.println("Better Luck next time!!");
+        }
+    }
+
+    public static void main(String[] args) {
+        runQuiz();
+    }
+}
